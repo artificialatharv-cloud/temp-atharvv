@@ -17,22 +17,35 @@
       font-family: 'Courier New', Courier, monospace;
       background-color: #000;
       background-image:
-        repeating-linear-gradient(0deg, rgba(0,255,0,0.05), rgba(0,255,0,0.05) 2px, transparent 2px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(0,255,0,0.03), rgba(0,255,0,0.03) 1px, transparent 1px, transparent 3px);
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 255, 0, 0.05),
+          rgba(0, 255, 0, 0.05) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 255, 0, 0.03),
+          rgba(0, 255, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        );
       color: #0f0;
       overflow-x: hidden;
-      scroll-behavior: smooth;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      scroll-behavior: smooth;
       filter: contrast(1.2);
       position: relative;
     }
 
+    /* subtle noise overlay */
     body::after {
       content: '';
       position: fixed;
-      inset: 0;
+      top: 0; left: 0; right: 0; bottom: 0;
       pointer-events: none;
       background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png') repeat;
       opacity: 0.07;
@@ -40,13 +53,13 @@
       mix-blend-mode: screen;
     }
 
-    /* HEADER */
+    /* Header styling */
     header {
-      padding: 25px 60px;
+      padding: 30px 60px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: rgba(0,30,0,0.85);
+      background-color: rgba(0, 30, 0, 0.85);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -55,23 +68,36 @@
       font-weight: bold;
     }
 
+    /* Hacker flicker glitch animation for logo */
+    @keyframes glitch {
+      0% { clip-path: inset(0 0 0 0); transform: translate(0); opacity:1; }
+      20% { clip-path: inset(10% 0 85% 0); transform: translate(-2px,-2px); opacity:0.8; }
+      40% { clip-path: inset(85% 0 10% 0); transform: translate(2px,2px); opacity:0.8; }
+      60% { clip-path: inset(10% 0 85% 0); transform: translate(-1px,1px); opacity:0.9; }
+      80% { clip-path: inset(0 0 0 0); transform: translate(0); opacity:1; }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); opacity:1; }
+    }
+
     .logo {
-      font-size: 2.2em;
+      font-size: 2.5em;
       letter-spacing: 3px;
       color: #00ff00;
       cursor: pointer;
       user-select: none;
-      text-shadow: 0 0 10px #00ff00, 0 0 30px #00ff00, 0 0 60px #00ff00;
+      text-shadow:
+        0 0 10px #00ff00,
+        0 0 30px #00ff00,
+        0 0 60px #00ff00;
       animation: glitch 2s infinite;
     }
 
     nav a {
       color: #0f0;
       text-decoration: none;
-      margin: 0 20px;
-      font-size: 1.05em;
-      font-weight: 700;
+      margin: 0 25px;
+      font-size: 1.1em;
       position: relative;
+      font-weight: 700;
       transition: color 0.3s ease;
     }
 
@@ -90,26 +116,10 @@
       filter: drop-shadow(0 0 4px #0f0);
     }
 
-    nav a:hover {
-      color: #0fff0f;
-    }
+    nav a:hover { color: #0fff0f; }
+    nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-    nav a:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    /* GLITCH ANIMATION */
-    @keyframes glitch {
-      0% { clip-path: inset(0 0 0 0); transform: translate(0); opacity:1; }
-      20% { clip-path: inset(10% 0 85% 0); transform: translate(-2px,-2px); opacity:0.8; }
-      40% { clip-path: inset(85% 0 10% 0); transform: translate(2px,2px); opacity:0.8; }
-      60% { clip-path: inset(10% 0 85% 0); transform: translate(-1px,1px); opacity:0.9; }
-      80% { clip-path: inset(0 0 0 0); transform: translate(0); opacity:1; }
-      100% { clip-path: inset(0 0 0 0); transform: translate(0); opacity:1; }
-    }
-
-    /* HERO SECTION */
+    /* Hero Section */
     .hero {
       height: 90vh;
       display: flex;
@@ -122,36 +132,61 @@
       overflow: visible;
     }
 
+    /* Profile Image */
+    .hero img.profile {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 3px solid #0f0;
+      box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00 inset;
+      margin-bottom: 25px;
+    }
+
+    /* Glitch text effect for H1 */
     .hero h1 {
-      font-size: 3.5em;
+      font-size: 3.8em;
+      max-width: 900px;
+      margin-bottom: 20px;
       color: #00ff00;
-      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 40px #00ff00;
-      animation: flicker 3s infinite alternate;
       position: relative;
+      text-shadow:
+        0 0 10px #00ff00,
+        0 0 20px #00ff00,
+        0 0 40px #00ff00;
+      animation: flicker 3s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; text-shadow: 0 0 10px #00ff00,0 0 20px #00ff00,0 0 40px #00ff00; }
+      20%, 22%, 24%, 55% { opacity: 0.5; text-shadow: none; }
     }
 
     .hero h1::before {
       content: '';
       position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(0,255,0,0.05), rgba(0,255,0,0.05) 2px, transparent 2px, transparent 4px);
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 0, 0.05),
+        rgba(0, 255, 0, 0.05) 2px,
+        transparent 2px,
+        transparent 4px
+      );
       pointer-events: none;
       mix-blend-mode: overlay;
       animation: scanlineMove 5s linear infinite;
     }
 
-    @keyframes flicker {
-      0%,19%,21%,23%,25%,54%,56%,100% { opacity:1; text-shadow: 0 0 10px #00ff00,0 0 20px #00ff00,0 0 40px #00ff00; }
-      20%,22%,24%,55% { opacity:0.5; text-shadow:none; }
-    }
-
-    @keyframes scanlineMove { 0% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+    @keyframes scanlineMove { 0% { background-position:0 0; } 100% { background-position:0 100%; } }
 
     .hero p {
-      font-size: 1.2em;
-      max-width: 700px;
-      margin-bottom: 35px;
-      line-height: 1.6;
+      font-size: 1.3em;
+      max-width: 650px;
+      margin-bottom: 45px;
+      line-height: 1.7;
       color: #00ff00cc;
       text-shadow: 0 0 6px #00ff0055;
       animation: fadeInUp 1.5s ease forwards;
@@ -160,14 +195,11 @@
       letter-spacing: 0.05em;
     }
 
-    @keyframes fadeInUp {
-      from { opacity:0; transform:translateY(20px); }
-      to { opacity:1; transform:translateY(0); }
-    }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
 
     .hero button {
-      padding: 16px 40px;
-      font-size: 1.05em;
+      padding: 18px 40px;
+      font-size: 1.1em;
       font-weight: 700;
       background: linear-gradient(135deg, #00ff00, #007700);
       border: 2px solid #00ff00;
@@ -189,17 +221,14 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.2);
       transform: translateX(-100%) translateY(-50%) rotate(25deg);
       transition: all 0.5s ease;
       filter: drop-shadow(0 0 4px #00ff00);
       pointer-events: none;
     }
 
-    .hero button:hover::before {
-      transform: translateX(150%) translateY(-50%) rotate(25deg);
-    }
-
+    .hero button:hover::before { transform: translateX(150%) translateY(-50%) rotate(25deg); }
     .hero button:hover {
       background: #00ff00;
       color: #002200;
@@ -207,46 +236,6 @@
       transform: scale(1.1);
     }
 
-    /* SECTION STYLING */
-    section {
-      padding: 80px 60px;
-      position: relative;
-    }
-
-    section h2 {
-      font-size: 2.5em;
-      text-align: center;
-      margin-bottom: 40px;
-      color: #00ff00;
-      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
-      position: relative;
-    }
-
-    .cards {
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .card {
-      background: rgba(0,30,0,0.85);
-      border: 2px solid #0f0;
-      border-radius: 15px;
-      padding: 25px;
-      min-width: 280px;
-      max-width: 320px;
-      box-shadow: 0 0 15px #0f0;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      cursor: default;
-    }
-
-    .card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 0 30px #00ff00, 0 0 50px #00ff00 inset;
-    }
-
-    /* FOOTER */
     footer {
       text-align: center;
       padding: 35px 20px;
@@ -260,15 +249,12 @@
       text-shadow: 0 0 10px #00ff00aa;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 768px) {
       header { padding: 20px 30px; }
       nav a { margin: 0 12px; font-size: 1em; }
       .hero h1 { font-size: 2.8em; }
       .hero p { font-size: 1.1em; max-width: 90%; }
       .hero button { padding: 14px 28px; font-size: 1em; }
-      section { padding: 60px 30px; }
-      .cards { gap: 15px; }
     }
 
     @media (max-width: 480px) {
@@ -276,71 +262,31 @@
       nav a { margin: 0 10px; font-size: 0.95em; }
       .hero h1 { font-size: 2.3em; }
       .hero p { font-size: 1em; max-width: 100%; }
-      .cards { flex-direction: column; align-items: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
-    <div class="logo">Atharv</div>
+    <div class="logo" tabindex="0">Atharv</div>
     <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" tabindex="0">Home</a>
+      <a href="#about" tabindex="0">About</a>
+      <a href="#services" tabindex="0">Services</a>
+      <a href="#contact" tabindex="0">Contact</a>
     </nav>
   </header>
 
-  <!-- HERO -->
   <section class="hero" id="home">
+    <!-- Profile Image Added -->
+    <img src="https://i.ibb.co/9s6g0Gk/profile.jpg" alt="Atharv Profile" class="profile" />
     <h1>Welcome to Atharv — Beyond Human</h1>
     <p>We innovate, evolve, and redefine the boundaries between technology and humanity. Let's create the future together.</p>
-    <a href="#about"><button>Discover More</button></a>
+    <a href="file:///C:/Users/Bansal/Desktop/Atharv's%20Folder/Atharv's%20Dark%20Web.html" tabindex="0">
+      <button>Discover More</button>
+    </a>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2>About Me</h2>
-    <p style="text-align:center; max-width:700px; margin:0 auto; color:#00ff99cc; text-shadow:0 0 6px #00ff0055;">
-      I am Atharv, a passionate developer and designer creating futuristic web experiences. I love working on innovative projects that push the boundaries of technology.
-    </p>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="cards">
-      <div class="card">HTML & CSS</div>
-      <div class="card">JavaScript & React</div>
-      <div class="card">Node.js & Express</div>
-      <div class="card">Python & ML</div>
-      <div class="card">UI/UX Design</div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="cards">
-      <div class="card">Portfolio Website</div>
-      <div class="card">Deepfake Detector</div>
-      <div class="card">Hackathon Apps</div>
-      <div class="card">Machine Learning Tools</div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <p style="text-align:center; max-width:700px; margin:0 auto; color:#00ff99cc; text-shadow:0 0 6px #00ff0055;">
-      Feel free to reach out via email: <a href="mailto:atharv@example.com" style="color:#00ff00; text-decoration:underline;">atharv@example.com</a>
-    </p>
-  </section>
-
-  <!-- FOOTER -->
   <footer>
     &copy; 2025 Atharv. All rights reserved.
   </footer>
